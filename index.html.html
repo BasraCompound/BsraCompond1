@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>WhatsApp Redirect</title>
+
+<script>
+Document.addEventListener("DOMContentLoaded", function () {
+
+    Const numbers = [
+        "9647845555222",
+        "9647865555222",
+        "9647855433315",
+        "9647777082194",
+        "9647777081067" 
+    ];
+
+    Let index = localStorage.getItem("wa_index");
+    Index = index ? parseInt(index) : 0;
+
+    Let selectedNumber = numbers[index];
+
+    Index = (index + 1) % numbers.length;
+    localStorage.setItem("wa_index", index);
+
+    let message = encodeURIComponent("مرحبا، أريد الاستفسار عن التفاصيل");
+
+    window.location.href =
+        "https://wa.me/" + selectedNumber + "?text=" + message;
+});
+</script>
+
+</head>
+<body>
+جارٍ تحويلك إلى واتساب...
+</body>
+</html>
+
